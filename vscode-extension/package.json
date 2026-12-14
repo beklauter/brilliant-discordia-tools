@@ -1,0 +1,53 @@
+{
+  "name": "brilliant-discordia-tools",
+  "displayName": "Brilliant Discordia Tools",
+  "description": "Start, stop and restart your Discordia (Luvit) bot right from VS Code.",
+  "version": "0.3.0",
+  "publisher": "beklauter",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/beklauter/brilliant-discordia-tools.git", "directory": "vscode-extension" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "icon": "media/logo.png",
+  "activationEvents": ["workspaceContains:deps/discordia/init.lua"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "brilliant", "title": "Brilliant", "icon": "media/icon.svg" }]
+    },
+    "views": {
+      "brilliant": [{ "id": "brilliant.bot", "name": "Bot", "type": "webview", "when": "brilliant.project" }]
+    },
+    "commands": [
+      { "command": "brilliant.start", "title": "Start Bot", "category": "Brilliant", "icon": "$(play)", "enablement": "brilliant.project && !brilliant.running" },
+      { "command": "brilliant.restart", "title": "Restart Bot", "category": "Brilliant", "icon": "$(debug-restart)", "enablement": "brilliant.running" },
+      { "command": "brilliant.stop", "title": "Stop Bot", "category": "Brilliant", "icon": "$(debug-stop)", "enablement": "brilliant.running" },
+      { "command": "brilliant.toggleAutoRestart", "title": "Toggle Auto Restart", "category": "Brilliant", "enablement": "brilliant.project" },
+      { "command": "brilliant.chooseMainFile", "title": "Choose Start File", "category": "Brilliant", "enablement": "brilliant.project" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "brilliant.start", "group": "navigation", "when": "brilliant.project && !brilliant.running && resourceLangId == lua" },
+        { "command": "brilliant.restart", "group": "navigation@1", "when": "brilliant.running && resourceLangId == lua" },
+        { "command": "brilliant.stop", "group": "navigation@2", "when": "brilliant.running && resourceLangId == lua" }
+      ]
+    },
+    "configuration": {
+      "title": "Brilliant Discordia Tools",
+      "properties": {
+        "brilliant.mainFile": {
+          "type": "string",
+          "default": "main.lua",
+          "scope": "resource",
+          "description": "The file luvit runs, relative to the project folder."
+        },
+        "brilliant.autoRestart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restart the bot whenever a Lua file is saved."
+        }
+      }
+    },
+    "taskDefinitions": [{ "type": "brilliant" }]
+  }
+}

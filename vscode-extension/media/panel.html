@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-{{nonce}}'; script-src 'nonce-{{nonce}}'">
+<style nonce="{{nonce}}">
+  body { margin: 0; padding: 0 0 20px; color: var(--vscode-foreground); font: var(--vscode-font-size)/1.45 var(--vscode-font-family); }
+  main { padding: 18px 20px 0; max-width: 420px; margin: 0 auto; }
+  p { margin: 0; }
+  .hint { margin-top: 6px; color: var(--vscode-descriptionForeground); }
+
+  .scene { position: relative; height: 190px; overflow: hidden; }
+  .scene svg { position: absolute; left: 50%; bottom: 0; width: 600px; height: 190px; margin-left: -300px; }
+  .star { fill: var(--vscode-foreground); opacity: .7; animation: twinkle 4s infinite steps(2); }
+  .star:nth-child(2n) { animation-delay: -1.3s; } .star:nth-child(3n) { animation-delay: -2.6s; }
+  .ground { stroke: var(--vscode-descriptionForeground); stroke-width: 1; stroke-dasharray: 9 4 3 5; opacity: .7; }
+  .body { fill: #000; stroke: #2b2b2b; stroke-width: 10; }
+  .eye path, .eye rect { fill: #fff; }
+  .closed, .cross { display: none; fill: none; stroke: #fff; stroke-width: 22; stroke-linecap: round; }
+  .leg { fill: #fff; stroke: #2b2b2b; stroke-width: 1.5; }
+  .shadow { fill: #000; opacity: .25; }
+  .eye, .leg, .figure, .tilt { transform-box: fill-box; }
+  .eye { transform-origin: 50% 50%; transition: transform .25s; }
+  .leg { transform-origin: 50% 0; }
+  .figure { transform-origin: 50% 100%; }
+  .tilt { transform-origin: 50% 45%; transition: transform .35s cubic-bezier(.3, 1.4, .6, 1); }
+  .z { fill: var(--vscode-foreground); font: 700 15px var(--vscode-editor-font-family), monospace; opacity: 0; }
+  .cross { stroke: var(--vscode-errorForeground); stroke-width: 32; }
+
+  .off .eye, .crashed .eye, .off .leg { display: none; }
+  .off .closed, .crashed .cross { display: block; }
+  .off .tilt { transform: translateY(11px); }
+  .off .figure { animation: breathe 4s infinite ease-in-out; }
+  .off .z { animation: snore 4.5s infinite linear; }
+  .off .z:nth-of-type(2) { animation-delay: 1.5s; } .off .z:nth-of-type(3) { animation-delay: 3s; }
+
+  .running .figure { animation: bob .36s infinite ease-in-out; }
+  .running .tilt { transform: rotate(5deg); }
+  .running .leg { animation: step .36s infinite linear alternate; }
+  .running .leg.b { animation-direction: alternate-reverse; }
+  .running .ground { animation: road .5s infinite linear; }
+  .running .eye { animation: blink 4.2s infinite; }
+
+  .crashed .tilt { transform: translateY(11px) rotate(-76deg); }
+  .crashed .leg.a { transform: rotate(14deg); } .crashed .leg.b { transform: rotate(-14deg); }
+
+  @keyframes twinkle { 50% { opacity: .2; } }
+  @keyframes breathe { 50% { transform: scale(1.025, .975); } }
+  @keyframes snore { 0% { opacity: 0; transform: translate(0, 0) scale(.7); } 20% { opacity: .9; } 66%, 100% { opacity: 0; transform: translate(26px, -44px) scale(1.15); } }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  @keyframes step { from { transform: rotate(38deg); } to { transform: rotate(-38deg); } }
+  @keyframes road { to { stroke-dashoffset: 21; } }
+  @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  .vscode-reduce-motion * { animation: none !important; transition: none !important; }
+
+  h1 { margin: 0; font-size: 1.7em; line-height: 1.15; letter-spacing: -.02em; }
+  h1 + p { margin: 2px 0 20px; color: var(--vscode-descriptionForeground); }
+
+  .status { display: flex; align-items: center; gap: 8px; font-size: 1.1em; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--vscode-descriptionForeground); }
+  .running .dot { background: var(--vscode-charts-green); }
+  .crashed .dot { background: var(--vscode-errorForeground); }
+  #since { margin-left: auto; font-weight: 400; font-size: .9em; font-variant-numeric: tabular-nums; color: var(--vscode-descriptionForeground); }
+
+  .group { margin-top: 16px; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
+  .button { display: block; width: 100%; padding: 7px 12px; border: 1px solid var(--vscode-button-border, transparent); border-radius: 4px; font-weight: 600; color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+  .button:hover { background: var(--vscode-button-hoverBackground); }
+  .button.second { color: var(--vscode-foreground); background: color-mix(in srgb, var(--vscode-foreground) 13%, transparent); }
+  .button.second:hover { background: color-mix(in srgb, var(--vscode-foreground) 20%, transparent); }
+
+  .settings { margin-top: 24px; border-top: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px 0 0; }
+  .row > div { flex: 1; min-width: 0; }
+  .row strong { display: block; font-weight: 600; }
+  .row span { display: block; color: var(--vscode-descriptionForeground); overflow-wrap: anywhere; }
+  .link { padding: 0; border: 0; background: none; color: var(--vscode-textLink-foreground); }
+  .link:hover { text-decoration: underline; }
+  .switch { appearance: none; flex: none; position: relative; width: 34px; height: 18px; margin: 0; border-radius: 9px; cursor: pointer; background: color-mix(in srgb, var(--vscode-foreground) 25%, transparent); transition: background .15s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--vscode-foreground); transition: transform .15s; }
+  .switch:checked { background: var(--vscode-button-background); }
+  .switch:checked::after { background: var(--vscode-button-foreground); transform: translateX(16px); }
+
+  .off .if-running, .crashed .if-running, .running .if-stopped { display: none; }
+</style>
+</head>
+<body>
+<div id="app" class="off">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 600 190">
+      <g>
+        <rect class="star" x="182" y="38" width="3" height="3"/><rect class="star" x="214" y="92" width="2" height="2"/>
+        <rect class="star" x="236" y="30" width="2" height="2"/><rect class="star" x="286" y="20" width="3" height="3"/>
+        <rect class="star" x="352" y="44" width="2" height="2"/><rect class="star" x="394" y="26" width="3" height="3"/>
+        <rect class="star" x="412" y="98" width="2" height="2"/><rect class="star" x="428" y="62" width="2" height="2"/>
+        <rect class="star" x="168" y="126" width="2" height="2"/><rect class="star" x="90" y="58" width="3" height="3"/>
+        <rect class="star" x="132" y="24" width="2" height="2"/><rect class="star" x="470" y="36" width="3" height="3"/>
+        <rect class="star" x="510" y="84" width="2" height="2"/><rect class="star" x="446" y="124" width="2" height="2"/>
+      </g>
+      <line class="ground" x1="-30" y1="172.5" x2="630" y2="172.5"/>
+      <ellipse class="shadow" cx="300" cy="173" rx="34" ry="3"/>
+      <text class="z" x="342" y="84">z</text><text class="z" x="342" y="84">z</text><text class="z" x="342" y="84">z</text>
+      <g class="tilt"><g class="figure">
+        <rect class="leg a" x="282" y="154" width="10" height="19" rx="3"/>
+        <rect class="leg b" x="308" y="154" width="10" height="19" rx="3"/>
+        <g transform="translate(249 62) scale(.2)">
+          <circle class="body" cx="254" cy="252" r="240"/>
+          <g class="eye">
+            <path d="M169 98h52q10 0 10 10l-6 181q0 10-10 10h-41q-10 0-10-10l-5-181q0-10 10-10z"/><rect x="160" y="334" width="69" height="70" rx="12"/>
+          </g>
+          <g class="eye">
+            <path d="M290 98h52q10 0 10 10l-6 181q0 10-10 10h-41q-10 0-10-10l-5-181q0-10 10-10z"/><rect x="281" y="334" width="69" height="70" rx="12"/>
+          </g>
+          <path class="closed" d="M158 252q36 40 72 0M280 252q36 40 72 0"/>
+          <path class="cross" d="M148 190l84 84M232 190l-84 84M276 190l84 84M360 190l-84 84"/>
+        </g>
+      </g></g>
+    </svg>
+  </div>
+
+  <main>
+    <h1>Brilliant</h1>
+    <p>Discordia Tools</p>
+
+    <div class="status" role="status"><i class="dot"></i><span id="status"></span><span id="since" aria-live="off"></span></div>
+    <p class="hint" id="reason" hidden>Scroll up in the terminal below to see why.</p>
+
+    <div class="if-stopped">
+      <div class="group"><button class="button" data-command="start">Start bot</button></div>
+    </div>
+    <div class="if-running">
+      <div class="group"><button class="button" data-command="restart">Restart</button></div>
+      <div class="group"><button class="button second" data-command="stop">Stop</button></div>
+    </div>
+
+    <div class="settings">
+      <div class="row">
+        <div><strong>Start file</strong><span id="mainFile"></span></div>
+        <button class="link" data-command="chooseMainFile" aria-label="Change start file">Change</button>
+      </div>
+      <label class="row">
+        <div><strong>Auto restart</strong><span>Restart when you save a Lua file</span></div>
+        <input class="switch" type="checkbox" role="switch" id="autoRestart" data-command="toggleAutoRestart">
+      </label>
+    </div>
+  </main>
+</div>
+
+<script nonce="{{nonce}}">
+  const vscode = acquireVsCodeApi();
+  const $ = id => document.getElementById(id);
+  let since;
+
+  for (const element of document.querySelectorAll("[data-command]"))
+    element.addEventListener("click", () => vscode.postMessage(element.dataset.command));
+
+  function showTime() {
+    const s = since ? Math.max(0, Math.floor((Date.now() - since) / 1000)) : 0;
+    const two = n => String(n).padStart(2, "0");
+    $("since").textContent = since ? `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : "";
+  }
+
+  addEventListener("message", ({ data }) => {
+    const state = data.running ? "running" : data.crashed ? "crashed" : "off";
+    $("app").className = state;
+    $("status").textContent = { running: "Bot is running", crashed: "Bot exited", off: "Bot is off" }[state];
+    $("reason").hidden = state !== "crashed";
+    $("mainFile").textContent = data.mainFile;
+    $("autoRestart").checked = data.autoRestart;
+    since = data.since;
+    showTime();
+  });
+
+  setInterval(showTime, 1000);
+  vscode.postMessage("ready");
+</script>
+</body>
+</html>

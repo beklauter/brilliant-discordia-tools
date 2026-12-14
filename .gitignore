@@ -1,0 +1,7 @@
+.src/
+__pycache__/
+*.vsix
+node_modules/
+docs/dist/
+docs/api/
+docs/.vitepress/cache/

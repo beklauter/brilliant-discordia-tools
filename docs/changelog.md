@@ -1,0 +1,25 @@
+# Changelog
+
+## December 2026
+
+### Wiki
+
+- [Functions](/functions): every class and function of Discordia, all modules and Luvit
+
+### discordia-brilliant 0.1.0
+
+- New add-on: moves Discordia to API v10
+- `ui.message` and everything around it for Components V2
+- Modals with `ui.modal` and `ui.answers`
+- File uploads
+- Five new permissions
+
+### VS Code extension 0.3.0
+
+- Side bar to start, stop and restart the bot
+- Choose the start file, restart on save
+
+### Suggestions
+
+- Definitions for Discordia, Luvit, `discordia-interactions`, `discordia-slash`, `discordia-components`, `discordia-modals`, `discordia-brilliant` and `sqlite3`
+- Fixed: fields of an embed are now suggested inside of `embed = { }`

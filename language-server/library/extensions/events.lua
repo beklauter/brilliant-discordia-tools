@@ -1,0 +1,50 @@
+---@meta _
+
+---@alias discordia.aliases.Client.events
+---|"interactionCreate" # Emitted when a user triggers an interaction (discordia-interactions).
+---|"slashCommand" # Slash command used (discordia-slash, needs client:useApplicationCommands()).
+---|"messageCommand" # Message context-menu command used (discordia-slash).
+---|"userCommand" # User context-menu command used (discordia-slash).
+---|"slashCommandAutocomplete" # Autocomplete request for a slash command option (discordia-slash).
+---|"applicationCommandCreate" # (discordia-slash)
+---|"applicationCommandUpdate" # (discordia-slash)
+---|"applicationCommandDelete" # (discordia-slash)
+---|"modalSubmit" # A modal was submitted (discordia-modals).
+
+---@class Client
+---@field on fun(self: self, name: "interactionCreate", fn: async fun(ia: Interaction):(any)): function # Emitted when a user triggers an interaction (discordia-interactions).
+---@field on fun(self: self, name: "slashCommand", fn: async fun(ia: Interaction, cmd: SlashCommandData, args: table):(any)): function # Slash command used (discordia-slash, needs client:useApplicationCommands()).
+---@field on fun(self: self, name: "messageCommand", fn: async fun(ia: Interaction, cmd: SlashCommandData, message: Message):(any)): function # Message context-menu command used (discordia-slash).
+---@field on fun(self: self, name: "userCommand", fn: async fun(ia: Interaction, cmd: SlashCommandData, member: Member):(any)): function # User context-menu command used (discordia-slash).
+---@field on fun(self: self, name: "slashCommandAutocomplete", fn: async fun(ia: Interaction, cmd: SlashCommandData, focused: table, args: table):(any)): function # Autocomplete request for a slash command option (discordia-slash).
+---@field on fun(self: self, name: "applicationCommandCreate", fn: async fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field on fun(self: self, name: "applicationCommandUpdate", fn: async fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field on fun(self: self, name: "applicationCommandDelete", fn: async fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field on fun(self: self, name: "modalSubmit", fn: async fun(ia: Interaction):(any)): function # A modal was submitted (discordia-modals).
+---@field once fun(self: self, name: "interactionCreate", fn: async fun(ia: Interaction):(any)): function # Emitted when a user triggers an interaction (discordia-interactions).
+---@field once fun(self: self, name: "slashCommand", fn: async fun(ia: Interaction, cmd: SlashCommandData, args: table):(any)): function # Slash command used (discordia-slash, needs client:useApplicationCommands()).
+---@field once fun(self: self, name: "messageCommand", fn: async fun(ia: Interaction, cmd: SlashCommandData, message: Message):(any)): function # Message context-menu command used (discordia-slash).
+---@field once fun(self: self, name: "userCommand", fn: async fun(ia: Interaction, cmd: SlashCommandData, member: Member):(any)): function # User context-menu command used (discordia-slash).
+---@field once fun(self: self, name: "slashCommandAutocomplete", fn: async fun(ia: Interaction, cmd: SlashCommandData, focused: table, args: table):(any)): function # Autocomplete request for a slash command option (discordia-slash).
+---@field once fun(self: self, name: "applicationCommandCreate", fn: async fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field once fun(self: self, name: "applicationCommandUpdate", fn: async fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field once fun(self: self, name: "applicationCommandDelete", fn: async fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field once fun(self: self, name: "modalSubmit", fn: async fun(ia: Interaction):(any)): function # A modal was submitted (discordia-modals).
+---@field onSync fun(self: self, name: "interactionCreate", fn: fun(ia: Interaction):(any)): function # Emitted when a user triggers an interaction (discordia-interactions).
+---@field onSync fun(self: self, name: "slashCommand", fn: fun(ia: Interaction, cmd: SlashCommandData, args: table):(any)): function # Slash command used (discordia-slash, needs client:useApplicationCommands()).
+---@field onSync fun(self: self, name: "messageCommand", fn: fun(ia: Interaction, cmd: SlashCommandData, message: Message):(any)): function # Message context-menu command used (discordia-slash).
+---@field onSync fun(self: self, name: "userCommand", fn: fun(ia: Interaction, cmd: SlashCommandData, member: Member):(any)): function # User context-menu command used (discordia-slash).
+---@field onSync fun(self: self, name: "slashCommandAutocomplete", fn: fun(ia: Interaction, cmd: SlashCommandData, focused: table, args: table):(any)): function # Autocomplete request for a slash command option (discordia-slash).
+---@field onSync fun(self: self, name: "applicationCommandCreate", fn: fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field onSync fun(self: self, name: "applicationCommandUpdate", fn: fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field onSync fun(self: self, name: "applicationCommandDelete", fn: fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field onSync fun(self: self, name: "modalSubmit", fn: fun(ia: Interaction):(any)): function # A modal was submitted (discordia-modals).
+---@field onceSync fun(self: self, name: "interactionCreate", fn: fun(ia: Interaction):(any)): function # Emitted when a user triggers an interaction (discordia-interactions).
+---@field onceSync fun(self: self, name: "slashCommand", fn: fun(ia: Interaction, cmd: SlashCommandData, args: table):(any)): function # Slash command used (discordia-slash, needs client:useApplicationCommands()).
+---@field onceSync fun(self: self, name: "messageCommand", fn: fun(ia: Interaction, cmd: SlashCommandData, message: Message):(any)): function # Message context-menu command used (discordia-slash).
+---@field onceSync fun(self: self, name: "userCommand", fn: fun(ia: Interaction, cmd: SlashCommandData, member: Member):(any)): function # User context-menu command used (discordia-slash).
+---@field onceSync fun(self: self, name: "slashCommandAutocomplete", fn: fun(ia: Interaction, cmd: SlashCommandData, focused: table, args: table):(any)): function # Autocomplete request for a slash command option (discordia-slash).
+---@field onceSync fun(self: self, name: "applicationCommandCreate", fn: fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field onceSync fun(self: self, name: "applicationCommandUpdate", fn: fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field onceSync fun(self: self, name: "applicationCommandDelete", fn: fun(cmd: ApplicationCommand):(any)): function # (discordia-slash)
+---@field onceSync fun(self: self, name: "modalSubmit", fn: fun(ia: Interaction):(any)): function # A modal was submitted (discordia-modals).

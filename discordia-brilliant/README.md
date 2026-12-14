@@ -28,7 +28,7 @@ interaction:reply(ui.message({
 }))
 ```
 
-Everything else is explained in the wiki, in the `docs` folder of `brilliant-discordia-tools`.
+Everything else is explained in the [wiki](https://discordia.brilliant-game.de/brilliant/install.html).
 
 ## Test
 

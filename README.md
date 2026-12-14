@@ -4,12 +4,14 @@
 
 Tools for writing Discord bots with [Discordia](https://github.com/SinisterRectus/Discordia) in VS Code. Made by Brilliant.
 
+**Wiki: [discordia.brilliant-game.de](https://discordia.brilliant-game.de/)** with guides, examples and every function of Discordia, its modules and Luvit.
+
 | Folder | What you get |
 |---|---|
 | [`language-server/`](language-server) | Autocomplete, hover docs and type checking for Discordia, Luvit and common Discordia extensions |
 | [`vscode-extension/`](vscode-extension) | A side bar to start, stop and restart your bot |
 | [`discordia-brilliant/`](discordia-brilliant) | An add-on for your bot: Discord API v10 and simple functions for Components V2, modals and files |
-| [`docs/`](docs) | The wiki with everything explained |
+| [`docs/`](docs) | The source of the [wiki](https://discordia.brilliant-game.de/) |
 
 The tools work independently, so you can use just the ones you need.
 

@@ -13,7 +13,7 @@ Was man sonst wissen muss, steht hier in dieser Datei.
   Der Bot des Nutzers zeigt in seiner `.luarc.json` auf `language-server/library`. Wird der Ordner verschoben, dort anpassen.
 - `vscode-extension/`: die Extension.
 - `discordia-brilliant/`: Lua-Erweiterung für den Bot (API v10, Components V2), wird in dessen `deps/` kopiert.
-- `docs/`: das Wiki (VitePress), Englisch. Der Nutzer lädt `docs/dist` selbst auf sein Webhosting.
+- `docs/`: das Wiki (VitePress), Englisch. Der Nutzer lädt `docs/dist` selbst auf sein Webhosting: https://discordia.brilliant-game.de/
 
 ## `language-server/`
 Pfade in diesem Abschnitt sind relativ zu `language-server/`.

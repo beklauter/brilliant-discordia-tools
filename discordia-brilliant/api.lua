@@ -38,8 +38,9 @@ EventHandler.VOICE_CHANNEL_START_TIME_UPDATE = function() end
 
 function API:createGuildBan(guildId, userId, query)
     local days = query and query["delete-message-days"]
+    local seconds = query and query.delete_message_seconds or days and days * 24 * 60 * 60
     return self:request("PUT", ("/guilds/%s/bans/%s"):format(guildId, userId),
-        days and { delete_message_seconds = days * 24 * 60 * 60 },
+        seconds and { delete_message_seconds = seconds },
         query and { reason = query.reason })
 end
 

@@ -4,4 +4,5 @@ __pycache__/
 node_modules/
 docs/dist/
 docs/api/
+docs/v3/reference/
 docs/.vitepress/cache/

@@ -17,6 +17,9 @@ features:
   - title: discordia-brilliant
     details: An add-on for your bot with API v10, Components V2, modals and file uploads.
     link: /brilliant/install
+  - title: Discordia 3
+    details: A rebuild of Discordia with slash commands, components and voice built in. Work in progress.
+    link: /v3/
 ---
 
 <div class="demo vp-doc">

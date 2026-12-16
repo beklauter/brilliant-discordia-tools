@@ -4,7 +4,7 @@
 
 Tools for writing Discord bots with [Discordia](https://github.com/SinisterRectus/Discordia) in VS Code. Made by Brilliant.
 
-**Wiki: [discordia.brilliant-game.de](https://discordia.brilliant-game.de/)** with guides, examples and every function of Discordia, its modules and Luvit.
+**Wiki: [discordia.brilliant-game.de](https://discordia.brilliant-game.de/)** with guides, examples and every function of Discordia, its modules and Luvit, and the docs of [Discordia 3](https://discordia.brilliant-game.de/v3/).
 
 | Folder | What you get |
 |---|---|

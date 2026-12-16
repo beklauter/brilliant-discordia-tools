@@ -1,9 +1,11 @@
 import { defineConfig } from 'vitepress'
 import { generate } from '../api.js'
+import { generateV3 } from '../v3.js'
 
 const base = '/'
 
 const functions = generate()
+const v3 = generateV3()
 
 export default defineConfig({
   base,
@@ -24,11 +26,13 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/guide/getting-started', activeMatch: '/(guide|brilliant)/' },
       { text: 'Functions', activeMatch: '/(functions|api/)', items: functions.nav },
+      { text: 'Discordia 3', link: '/v3/', activeMatch: '/v3/' },
       { text: 'Changelog', link: '/changelog' }
     ],
     sidebar: {
       '/functions': functions.sidebar,
       '/api/': functions.sidebar,
+      '/v3/': v3,
       '/': [
         {
           text: 'Set up',

@@ -5,6 +5,7 @@
 ### Wiki
 
 - [Functions](/functions): every class and function of Discordia, all modules and Luvit
+- [Discordia 3](/v3/): the rebuild of Discordia, with a reference of every class, method and event
 
 ### discordia-brilliant 0.1.0
 

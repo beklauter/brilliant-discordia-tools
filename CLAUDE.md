@@ -68,6 +68,10 @@ Pfade in diesem Abschnitt sind relativ zu `language-server/`.
 - Einrichtung, Seitenleiste und Update kommen aus den READMEs (`<!-- #region ... -->`), nicht doppelt schreiben.
 - Neue Funktion in `discordia-brilliant`: passende Seite in `docs/brilliant/` ergänzen und in `changelog.md` eintragen.
 - `<Discord>` zeigt eine Nachricht ungefähr wie in Discord, die Klassen dafür stehen in `theme/Discord.vue`.
+- „Discordia 3“ (`/v3/`): der Neubau des Nutzers im Repo `../Discordia`, Branch `v3`. `v3/index.md` ist von Hand geschrieben.
+  `v3/reference/` erzeugt `v3.js` bei jedem Start und Bauen per `git show v3:docs/...` aus dem Discordia-Repo, egal welcher
+  Branch dort ausgecheckt ist; nur Committetes landet im Wiki. Nie von Hand ändern, Texte im Discordia-Repo in den
+  `--[=[ ]=]`-Blöcken verbessern und dort `luvit tools/docgen.lua` ausführen. Fehlt das Repo oder der Branch, bricht der Build ab.
 - Nichts von fremden Servern laden (Schriften, CDN), das Wiki liegt öffentlich auf deutschem Webhosting.
 - `overrides` in `package.json` hebt Vite an, weil VitePress 1.6.4 eine Version mit Sicherheitslücken vorgibt.
 

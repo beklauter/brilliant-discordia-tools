@@ -3,7 +3,7 @@
 Discordia 3 is a rebuild of [Discordia](https://github.com/SinisterRectus/Discordia) by Brilliant, based on the `sandbox` branch of SinisterRectus. The code is on the [`v3` branch of beklauter/Discordia](https://github.com/beklauter/Discordia/tree/v3).
 
 ::: warning Work in progress
-Discordia 3 is not on lit yet and can still change. For a bot that should just work today, use Discordia 2 with the [guide](/guide/getting-started).
+Discordia 3 is not on lit yet and can still change. For a bot that should just work today, use Discordia 2 with the [guide](/guide/getting-started), and add [discordia-brilliant](/brilliant/install) for API v10, Components V2, modals and file uploads.
 :::
 
 ## What is new

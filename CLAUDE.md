@@ -72,6 +72,9 @@ Pfade in diesem Abschnitt sind relativ zu `language-server/`.
   `v3/reference/` erzeugt `v3.js` bei jedem Start und Bauen per `git show v3:docs/...` aus dem Discordia-Repo, egal welcher
   Branch dort ausgecheckt ist; nur Committetes landet im Wiki. Nie von Hand ändern, Texte im Discordia-Repo in den
   `--[=[ ]=]`-Blöcken verbessern und dort `luvit tools/docgen.lua` ausführen. Fehlt das Repo oder der Branch, bricht der Build ab.
+  Genauso kopiert `v3.js` die Beispiel-Bots aus `examples/` nach `v3/example-code/`; `v3/examples.md` ist von Hand
+  geschrieben und bindet sie mit `<<< @/v3/example-code/...` ein. Beispiele nur im Discordia-Repo ändern, dort testet
+  `tests/test-examples.lua` sie.
 - Nichts von fremden Servern laden (Schriften, CDN), das Wiki liegt öffentlich auf deutschem Webhosting.
 - `overrides` in `package.json` hebt Vite an, weil VitePress 1.6.4 eine Version mit Sicherheitslücken vorgibt.
 

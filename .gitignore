@@ -5,4 +5,5 @@ node_modules/
 docs/dist/
 docs/api/
 docs/v3/reference/
+docs/v3/example-code/
 docs/.vitepress/cache/

@@ -47,6 +47,8 @@ client:run('BOT_TOKEN')
 
 `messageContent` is a privileged intent: turn on "Message Content Intent" for your bot in the [Developer Portal](https://discord.com/developers/applications).
 
+More complete bots are on the [examples](/v3/examples) page.
+
 ## Slash commands and buttons
 
 ```lua
@@ -69,7 +71,7 @@ client:on('interactionCreate', function(interaction)
 end)
 ```
 
-See [Interaction](/v3/reference/Interaction) for modals, select menus and autocomplete.
+See the [examples](/v3/examples) and [Interaction](/v3/reference/Interaction) for modals, select menus and autocomplete.
 
 ## Voice
 

@@ -5,11 +5,12 @@ import { fileURLToPath } from 'node:url'
 const REPO = fileURLToPath(new URL('../../Discordia', import.meta.url))
 const BRANCH = 'v3'
 const OUT = fileURLToPath(new URL('./v3/reference/', import.meta.url))
+const EXAMPLES = fileURLToPath(new URL('./v3/example-code/', import.meta.url))
 
 const git = (...args) => execFileSync('git', ['-C', REPO, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 
 function sidebar(index) {
-  const groups = [{ text: 'Discordia 3', items: [{ text: 'Overview', link: '/v3/' }, { text: 'Reference', link: '/v3/reference/' }] }]
+  const groups = [{ text: 'Discordia 3', items: [{ text: 'Overview', link: '/v3/' }, { text: 'Examples', link: '/v3/examples' }, { text: 'Reference', link: '/v3/reference/' }] }]
   let group = groups[0]
   for (const line of index.split('\n')) {
     const heading = line.match(/^## (.+)/)
@@ -36,6 +37,11 @@ export function generateV3() {
     if (name === 'README.md') index = text
     const title = text.match(/^# (.+)/m)[1].replaceAll('&lt;', '<').replaceAll('&gt;', '>')
     writeFileSync(OUT + (name === 'README.md' ? 'index.md' : name), `---\ntitle: ${JSON.stringify(title)}\n---\n\n${text}`)
+  }
+  rmSync(EXAMPLES, { recursive: true, force: true })
+  mkdirSync(EXAMPLES, { recursive: true })
+  for (const path of git('ls-tree', '--name-only', BRANCH, 'examples/').split('\n').filter(path => path.endsWith('.lua'))) {
+    writeFileSync(EXAMPLES + path.slice('examples/'.length), git('show', `${BRANCH}:${path}`))
   }
   return sidebar(index)
 }

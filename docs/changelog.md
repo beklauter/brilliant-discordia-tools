@@ -6,6 +6,7 @@
 
 - [Functions](/functions): every class and function of Discordia, all modules and Luvit
 - [Discordia 3](/v3/): the rebuild of Discordia, with a reference of every class, method and event
+- [Discordia 3 examples](/v3/examples): seven complete bots, from ping to moderation and voice
 
 ### discordia-brilliant 0.1.0
 

@@ -32,6 +32,10 @@ function Shard:connect(url, path)
     return connect(self, url, (path:gsub("v=%d+", "v=" .. API_VERSION, 1)))
 end
 
+local EventHandler = require("discordia/libs/client/EventHandler")
+EventHandler.VOICE_CHANNEL_STATUS_UPDATE = function() end
+EventHandler.VOICE_CHANNEL_START_TIME_UPDATE = function() end
+
 function API:createGuildBan(guildId, userId, query)
     local days = query and query["delete-message-days"]
     return self:request("PUT", ("/guilds/%s/bans/%s"):format(guildId, userId),

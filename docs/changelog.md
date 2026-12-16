@@ -13,6 +13,7 @@
 - Modals with `ui.modal` and `ui.answers`
 - File uploads
 - Five new permissions
+- No more `Unhandled gateway event` warnings when someone joins or leaves a voice channel
 
 ### VS Code extension 0.3.0
 

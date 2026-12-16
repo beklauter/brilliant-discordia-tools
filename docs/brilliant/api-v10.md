@@ -24,6 +24,7 @@ Discord now also sends messages from threads. Discordia doesn't know threads and
 - The reason of a ban or kick is sent the new way, so it shows up in the audit log.
 - `message:setEmbed` and `message:update` send `embeds` instead of `embed`.
 - Permissions are sent exactly. Discordia rounds the large numbers of the newest permissions.
+- No `Unhandled gateway event` warnings when someone joins or leaves a voice channel. Discord sends two new events then (`VOICE_CHANNEL_STATUS_UPDATE`, `VOICE_CHANNEL_START_TIME_UPDATE`) that Discordia doesn't know.
 
 ## Other changes at Discord
 

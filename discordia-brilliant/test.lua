@@ -141,6 +141,9 @@ local function tests()
     role:enablePermissions("pinMessages")
     check("Rolle wird genau verschickt", last().body.permissions, "6755399441056769")
 
+    check("Voice-Events ohne Warnung", rawget(client._events, "VOICE_CHANNEL_STATUS_UPDATE") ~= nil
+        and rawget(client._events, "VOICE_CHANNEL_START_TIME_UPDATE") ~= nil, true)
+
     print(count .. " Prüfungen ok")
 end
 
